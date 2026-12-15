@@ -47,8 +47,9 @@
 > daemon_state key; run pause is recorded as `run_paused:<run_id>`
 > keys until T03's `runs.status` lands behind the same store
 > helpers. Covered by the `dispatcher` unit tests.
-> Slices 4–7 (daemon process, control socket/CLI, TUI client mode,
-> ingress merge) are **not started**.
+> **Slice 4 (foreground daemon + Unix control socket) and the basic CLI subset are now implemented.** `ember daemon [--foreground]` acquires `<data-dir>/ember.lock` with non-blocking `flock`, opens the existing migrated DB, binds `<data-dir>/ember.sock` with mode 0600, and handles SIGINT/SIGTERM. The worker loop is held dormant until workflow/channel handlers are registered, so pending events are not consumed by an empty registry. Control JSON-lines commands currently include `status`, `global.pause`, `global.resume`, `events.tail` (bounded to 100), and `shutdown`; CLI commands are `status`, `pause --all`, `resume --all`, `events [--limit N]`, and `shutdown`. `EMBER_DAEMON_SOCKET` overrides the socket path.
+>
+> **Not included in this slice:** run-level CLI control and run registry, HTTP ingress, TUI attach, background daemonization, systemd/Docker units, and log rotation. The daemon currently starts with an empty handler registry; workflow/channel event handlers are added by later milestones, and unregistered events follow the dispatcher's existing fail-closed behavior.
 
 ## Summary
 

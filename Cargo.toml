@@ -21,7 +21,7 @@ required-features = ["security"]
 infinity-agent-core = "0.2"
 infinity-provider-protocol = "0.2"
 rap-protocol = "0.2"
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "time", "sync", "fs", "io-util", "net"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "time", "sync", "fs", "io-util", "net", "signal"] }
 # P3 ingress HTTP stack (T00 Q8): replaces the hand-written HTTP/1.1 parser.
 axum = "0.8"
 # T00b B2: direct hyper/hyper-util/tower so ingress owns its accept loop

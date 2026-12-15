@@ -28,6 +28,8 @@ pub(crate) fn print_help() {
     println!("  ember --once \"<prompt>\"        send one prompt and exit");
     println!("  ember --resume                 deliver pending job results for the saved thread, then exit");
     println!("  ember workflow <cmd> ...       P2 app/service workflow (create|snapshot|test|review|approve|promote|preview|external|status|verify-staging)");
+    println!("  ember daemon [--foreground]    start the local event daemon");
+    println!("  ember status | pause --all | resume --all | events [--limit N] | shutdown");
     println!("  ember security <cmd> ...       P5 security mode (status|validate-scope); separate state, fail-closed scope gate");
     println!("  ember --doctor                 check workspace, database, credentials (redacted), provider");
     println!(

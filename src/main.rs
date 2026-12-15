@@ -57,6 +57,10 @@ fn main() {
     if args.get(1).map(|s| s.as_str()) == Some("workflow") {
         std::process::exit(cli::workflow_cmd::run_workflow_cli(&args[2..]));
     }
+    // T01 daemon control commands run without starting an agent session.
+    if matches!(args.get(1).map(String::as_str), Some("daemon" | "status" | "pause" | "resume" | "events" | "shutdown")) {
+        std::process::exit(cli::daemon_cmd::run_daemon_cli(&args[1..]));
+    }
     let _ = std::io::stdout().flush();
     let cli = match cli::args::parse_cli(&args[1..]) {
         Ok(c) => c,

@@ -24,6 +24,7 @@ pub mod agent;
 pub mod approver;
 pub mod backup;
 pub mod config;
+pub mod daemon;
 pub mod dispatcher;
 pub mod ingress;
 pub mod migrate;
