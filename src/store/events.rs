@@ -239,6 +239,29 @@ impl Db {
         Ok(row)
     }
 
+    /// List the newest events for daemon status/control output.
+    pub fn recent_events(&self, limit: usize) -> Result<Vec<EventRecord>, SqliteStoreError> {
+        let conn = self.lock()?;
+        let sql = format!("SELECT {EVENT_COLUMNS} FROM events ORDER BY id DESC LIMIT ?1");
+        let mut statement = conn.prepare(&sql)?;
+        let rows = statement.query_map(
+            params![limit.min(i64::MAX as usize) as i64],
+            event_from_row,
+        )?;
+        rows.collect::<Result<Vec<_>, _>>().map_err(Into::into)
+    }
+
+    /// Return counts grouped by queue status.
+    pub fn event_status_counts(
+        &self,
+    ) -> Result<std::collections::BTreeMap<String, i64>, SqliteStoreError> {
+        let conn = self.lock()?;
+        let mut statement = conn.prepare("SELECT status, COUNT(*) FROM events GROUP BY status")?;
+        let rows = statement.query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?;
+        rows.collect::<Result<std::collections::BTreeMap<_, _>, _>>()
+            .map_err(Into::into)
+    }
+
     /// Claim up to `limit` due events in ONE transaction: a single
     /// `UPDATE … RETURNING` whose `IN` subquery selects only
     /// `pending` rows with `available_at <= now`, ordered by
